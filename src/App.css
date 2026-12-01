@@ -1,0 +1,64 @@
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-top: 5px solid var(--blue);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+h1 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--blue);
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: var(--blue);
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--light-blue);
+}
+
+.error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--light-blue);
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+}
+
+.result p {
+  margin: 6px 0;
+}
+
+.result strong {
+  color: var(--green);
+}
