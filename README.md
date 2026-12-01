@@ -1,46 +1,22 @@
-# Loan EMI Calculator
+# creditsamadhaanTask1
+Loan EMI Calculator (React + Vite)
 
-A small EMI calculator built with React (Vite). Enter the loan amount, yearly interest rate and tenure, and it shows the monthly EMI, total interest and total payable amount.
+What it does
+The user enters loan amount, annual interest rate and tenure in years. The app shows the monthly EMI, total interest and total payable amount. It is frontend-only, so no data leaves the browser.
 
-## Run locally
+What I used
+React (Vite), plain CSS, and Intl-style locale formatting for Indian currency (₹ with lakh/crore grouping).
 
-```bash
-npm install
-npm run dev
-```
+How I built it
 
-Then open the URL shown in the terminal (usually http://localhost:5173).
+Logic is separate from UI. The EMI calculation lives in its own pure function (calculateEmi.js), using EMI = P × r × (1+r)^n / ((1+r)^n − 1) with r as the monthly rate and n as months. It can be tested without React.
+Edge case handled. At 0% interest the formula divides by zero, so I handle it separately (EMI = P / n) instead of showing NaN or Infinity.
+Validation I thought through. Each field is required and must be a valid number. Amount must be above 0 with an upper limit, rate must be 0–50%, and tenure must be a positive whole number with a cap. Errors appear only after a field is touched (on blur), so the form doesn't show red messages while the user is still typing.
+No invalid output. Results are hidden until all three inputs are valid, so the user never sees a wrong or misleading EMI.
+Derived values, not extra state. EMI, interest and total are computed from the inputs on each render instead of being stored in state, which avoids stale values and extra effects.
+Presentation. I used the Credit Samadhaan logo as a faded background and picked the blue and green theme from the logo, so it feels like part of the brand rather than a generic form.
+README. It documents how to run the project, the formula, the validation rules and the assumptions.
 
-## Formula
+Assumptions and trade-offs
+Tenure is in years to keep the form simple. No backend, because nothing needs to be stored or fetched. A years/months toggle and unit tests for the formula are the next things I would add.
 
-```
-EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)
-```
-
-- `P` = loan amount
-- `r` = monthly interest rate (annual rate / 12 / 100)
-- `n` = tenure in months (years × 12)
-
-Total payable = EMI × n, and total interest = total payable − P.
-
-If the interest rate is 0%, the formula divides by zero, so EMI is simply `P / n`.
-
-## Validation
-
-- All fields are required and must be valid numbers
-- Amount: greater than 0, up to 10 crore
-- Interest rate: 0 to 50%
-- Tenure: whole number of years, 1 to 40
-- Error messages show after a field is touched (on blur)
-- Results are shown only when all inputs are valid
-
-## Project structure
-
-- `src/calculateEmi.js` – EMI calculation (plain JS, no React)
-- `src/App.jsx` – form, validation and result display
-- `src/App.css` – basic styling
-
-## Notes
-
-- Everything runs in the browser. There is no backend and no data is sent anywhere.
-- Tenure is taken in years to keep the form simple.
