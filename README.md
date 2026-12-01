@@ -20,6 +20,3 @@ README. It documents how to run the project, the formula, the validation rules a
 Assumptions and trade-offs
 Tenure is in years to keep the form simple. No backend, because nothing needs to be stored or fetched. A years/months toggle and unit tests for the formula are the next things I would add.
 
-Links
-GitHub: [your repo link]
-Live demo: [your deployed link]
